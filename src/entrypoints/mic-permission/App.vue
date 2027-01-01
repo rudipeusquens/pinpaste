@@ -36,8 +36,8 @@ onBeforeUnmount(() => clearTimeout(closing))
         <h1 class="text-lg font-semibold">Microphone for dictation</h1>
       </div>
       <p class="text-sm text-muted-foreground">
-        Webdev Browser Extension records only while you dictate a comment, after you click the mic
-        button or press Alt+V. The recording goes to OpenRouter for transcription and is not kept.
+        Pinpaste records only while you dictate a comment, after you click the mic button or press
+        Alt+V. The recording goes to OpenRouter for transcription and is not kept.
       </p>
       <p class="text-sm text-muted-foreground">
         When Chrome asks, allow the microphone for good, not only this time: dictation happens in

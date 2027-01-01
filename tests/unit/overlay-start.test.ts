@@ -99,7 +99,7 @@ describe('starting the overlay', () => {
       await overlay.main(ctx)
       expect(sent).toHaveBeenCalledWith({ type: 'overlay:failed' })
       expect(logged).toHaveBeenCalledWith(
-        'Webdev Browser Extension: The overlay could not start on this page.',
+        'Pinpaste: The overlay could not start on this page.',
         expect.any(Error),
       )
       expect(document.querySelectorAll('webdev-overlay')).toHaveLength(0)

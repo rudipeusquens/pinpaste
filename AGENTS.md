@@ -5,7 +5,8 @@ repository. Read it at the start of every session.
 
 ## Project
 
-A Chrome extension (desktop) for web development work. On any page you can highlight elements
+**Pinpaste** (one word, only the P capitalized; until 0.1.1 "Webdev Browser Extension"): a Chrome
+extension (desktop) for web development work. On any page you can highlight elements
 or add comments; the extension bundles everything into a format you can hand to an AI agent
 that has access to the code.
 
@@ -77,6 +78,7 @@ pnpm test:live           # local only: dictation against the real OpenRouter API
 pnpm voice:fixtures      # local only: regenerates the synthetic audio in tests/fixtures/audio
 pnpm screenshots         # local only, after `pnpm build`: retakes the README's screenshots in
                          # docs/images from the made-up page in tests/fixtures/sites/demo
+pnpm icons               # local only: redraws public/icon from the logo in assets/logo
 pnpm manifest:check      # built manifest has exactly the allowed permissions
 pnpm bundle:check        # the build has no source maps, eval, dev-server code or unknown hosts
 pnpm check               # everything CI runs, except build, E2E and gitleaks
@@ -123,6 +125,9 @@ If Chrome for Testing fails to start because system libraries are missing
 - **Tests for scripts** live next to them as `*.test.mjs` (`node --test`)
 - **Screenshots** in the README show only the made-up demo page; after a change to the UI, retake
   them with `pnpm build && pnpm screenshots` and commit `docs/images` with the change
+- **The old name stays** in the IndexedDB names (`src/lib/voice/key.ts`, `archive.ts`: renamed, the
+  saved API key and the dictations would be lost) and in internal identifiers (`__webdevOverlay`,
+  `--webdev-tw-`)
 
 ## Never do
 

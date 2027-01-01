@@ -9,6 +9,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { extname, join, resolve } from 'node:path'
 import type { Page } from 'puppeteer'
 import { afterAll, beforeAll, expect, it } from 'vitest'
@@ -29,7 +30,8 @@ import {
 const OUT = 'docs/images'
 const DEMO = resolve('tests/fixtures/sites/demo')
 const FONT = resolve('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
-// The site the panel names: a dev server's usual port.
+// The site the panel names: a dev server's usual port. The demo listens on a free one, and only
+// this Chrome finds it under 3000, so a dev server that runs there is not in the way.
 const PORT = 3000
 const VIEW = { width: 960, height: 600 }
 const PANEL_WIDTH = 400
@@ -62,7 +64,7 @@ async function serveDemo(): Promise<Server> {
   })
   await new Promise<void>((done, fail) => {
     server.once('error', fail)
-    server.listen(PORT, '127.0.0.1', done)
+    server.listen(0, '127.0.0.1', done)
   })
   return server
 }
@@ -85,7 +87,11 @@ beforeAll(async () => {
   server = await serveDemo()
   // Access to the demo's origin when it is installed: Chrome's prompt for Always enable here
   // cannot be automated.
-  session = await launch({ hostPermissions: ['http://localhost/*'] })
+  const { port } = server.address() as AddressInfo
+  session = await launch({
+    hostPermissions: ['http://localhost/*'],
+    args: [`--host-resolver-rules=MAP localhost:${PORT} 127.0.0.1:${port}`],
+  })
   // Copy as prompt writes to the clipboard, and Settings shows the microphone allowed. Every
   // permission not named here is denied to the extension.
   await grantPermissions(session, ['clipboard-read', 'clipboard-sanitized-write', 'microphone'])

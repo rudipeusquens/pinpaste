@@ -187,7 +187,7 @@ describe('checkPath', () => {
       'keys/extension.pem',
       'dist/extension.crx',
       'captures/session.har',
-      '.output/webdev-browser-extension-1.0.0-chrome.zip',
+      '.output/pinpaste-1.0.0-chrome.zip',
       'release.zip',
       '.output/chrome-mv3/manifest.json',
       '.wxt/types/paths.d.ts',
