@@ -128,7 +128,7 @@ export default defineContentScript({
     } catch (error) {
       // WXT's production build logs nothing when a content script fails to start: say it
       // here, and tell the panel. The error stays on the page, it may hold page content.
-      console.error('Webdev Browser Extension: The overlay could not start on this page.', error)
+      console.error('Pinpaste: The overlay could not start on this page.', error)
       const failed: BackgroundMessage = { type: 'overlay:failed' }
       browser.runtime.sendMessage(failed).catch(() => undefined)
     }

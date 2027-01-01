@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- The logo for 16 px: every straight edge sits on a pixel, and the pin is larger. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#333" />
+      <stop offset=".55" stop-color="#101010" />
+      <stop offset="1" stop-color="#000" />
+    </linearGradient>
+  </defs>
+  <rect width="16" height="16" rx="3.7" fill="url(#g)" />
+  <rect x="3" y="3" width="10" height="12" rx="1.5" fill="#fff" />
+  <rect x="4" y="2" width="8" height="2" fill="#1e1e1e" />
+  <rect x="5" y="1" width="6" height="2" rx=".8" fill="#fff" />
+  <path d="M8 13.6L5.5 9.8A3 3 0 1 1 10.5 9.8ZM7 7h2v2h-2Z" fill="#121212" fill-rule="evenodd" />
+</svg>

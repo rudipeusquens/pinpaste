@@ -25,7 +25,7 @@ Each step says what to do, then what you should see.
 
 - [ ] Remove any earlier copy of the extension. Unpack the zip into a new folder, open
       `chrome://extensions`, turn on **Developer mode**, **Load unpacked**, choose the folder.
-      → The card shows the logo, "Webdev Browser Extension" and the version from
+      → The card shows the logo, "Pinpaste" and the version from
       `package.json`; no **Errors** button.
 - [ ] Pin the extension to the toolbar. → The icon is clear at toolbar size, in a light and in
       a dark browser theme.
