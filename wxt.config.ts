@@ -12,9 +12,9 @@ export default defineConfig({
   imports: false,
   vite: () => ({ plugins: [tailwindcss()] }),
   manifest: ({ command }) => ({
-    name: 'Webdev Browser Extension',
+    name: 'Pinpaste',
     description:
-      'Mark elements, text and areas on a page and copy them as a prompt for an AI coding agent.',
+      'Show your AI what you mean: mark spots on a page, comment, and copy it all as one prompt.',
     minimum_chrome_version: '116',
     // No other extension and no page may message the extension.
     externally_connectable: { ids: [] },

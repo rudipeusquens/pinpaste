@@ -1,6 +1,6 @@
 {
-  "name": "webdev-browser-extension",
-  "version": "0.1.1",
+  "name": "pinpaste",
+  "version": "0.2.0",
   "private": true,
   "description": "Chrome extension that turns highlights and comments on a web page into a prompt for an AI coding agent.",
   "license": "MIT",
@@ -30,6 +30,7 @@
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "test:live": "vitest run --config vitest.live.config.ts",
     "voice:fixtures": "node --env-file=.env scripts/voice-fixtures.mjs",
+    "icons": "node scripts/icons.mjs",
     "screenshots": "vitest run --config vitest.screenshots.config.ts"
   },
   "lint-staged": {
