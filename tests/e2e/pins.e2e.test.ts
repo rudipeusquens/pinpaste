@@ -9,6 +9,8 @@ import {
 } from './harness'
 import {
   clickInOverlay,
+  comment,
+  dragSelect,
   markAndSave,
   overlayMounted,
   PIN,
@@ -101,6 +103,40 @@ describe('pins and editing', () => {
     const c = await storedCollection(panel)
     expect(c?.items).toHaveLength(1)
     expect(c?.items[0]).toMatchObject({ number: 1, comment: 'Much wider' })
+  })
+
+  it.each([
+    ['element', '[data-testid="overlay-hover"]'],
+    ['text', '[data-testid="overlay-text-highlight"]'],
+  ])('keeps the number above the marking of its open %s pin', async (kind, marking) => {
+    if (kind === 'element') {
+      await markAndSave(session, BUTTON, 'Wider')
+      await session.page.keyboard.press('Escape')
+    } else {
+      await dragSelect(session.page, 'h1', 'Example shop')
+      await clickInOverlay(session, '[data-testid="overlay-chip"]')
+      await comment(session, 'Shorter')
+    }
+    await clickInOverlay(session, PIN)
+    await waitInOverlay(session, POPOVER)
+    await waitInOverlay(session, marking)
+    const realm = await contentRealm(session)
+    const order = await realm.evaluate(
+      (pinSelector, markingSelector) => {
+        const shadow = globalThis.__webdevOverlay?.shadow
+        const pin = shadow?.querySelector(pinSelector)
+        const mark = shadow?.querySelector(markingSelector)
+        if (!pin || !mark) return null
+        return {
+          sameLayer: getComputedStyle(pin).zIndex === getComputedStyle(mark).zIndex,
+          pinLater: !!(mark.compareDocumentPosition(pin) & Node.DOCUMENT_POSITION_FOLLOWING),
+        }
+      },
+      PIN,
+      marking,
+    )
+    // At the same z-index, what comes later is painted on top.
+    expect(order).toEqual({ sameLayer: true, pinLater: true })
   })
 
   it('shows the pin again after activating on the reloaded page', async () => {

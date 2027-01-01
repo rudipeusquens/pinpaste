@@ -856,7 +856,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Every positioned layer has the maximum z-index: pages use it too. -->
+  <!--
+    Every positioned layer has the maximum z-index: pages use it too. So the order here is the
+    order they are painted in: the markings of targets come before the pins, whose numbers they
+    would cover.
+  -->
   <div data-testid="overlay-root" class="font-sans text-sm text-foreground">
     <div
       v-if="mode === 'element' || mode === 'area'"
@@ -888,6 +892,13 @@ onBeforeUnmount(() => {
       :status="highlight.status"
       testid="overlay-highlight"
     />
+    <TextHighlight v-if="draftText" :boxes="draftText.lines" :status="editStatus" />
+    <HoverBox
+      v-else-if="draftRect && draftShown"
+      :rect="draftRect"
+      :tone="draft?.kind === 'area' ? 'area' : 'selected'"
+      :status="editStatus"
+    />
     <button
       v-for="pin in pins"
       :key="pin.id"
@@ -905,13 +916,6 @@ onBeforeUnmount(() => {
     >
       {{ pin.number }}
     </button>
-    <TextHighlight v-if="draftText" :boxes="draftText.lines" :status="editStatus" />
-    <HoverBox
-      v-else-if="draftRect && draftShown"
-      :rect="draftRect"
-      :tone="draft?.kind === 'area' ? 'area' : 'selected'"
-      :status="editStatus"
-    />
     <HoverBox
       v-if="dragRect"
       :rect="dragRect"
